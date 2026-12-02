@@ -1,0 +1,37 @@
+---
+- name: Validate switch VLAN and trunk compliance
+  hosts: switches
+  gather_facts: false
+
+  vars:
+    required_vlan_ids:
+      - 10
+      - 20
+      - 30
+      - 40
+      - 99
+
+  tasks:
+    - name: Gather VLAN information
+      cisco.ios.ios_vlans:
+        state: gathered
+      register: vlan_state
+
+    - name: Build list of existing VLAN IDs
+      ansible.builtin.set_fact:
+        existing_vlan_ids: "{{ vlan_state.gathered | map(attribute='vlan_id') | list }}"
+
+    - name: Verify every required VLAN exists
+      ansible.builtin.assert:
+        that:
+          - item in existing_vlan_ids
+        success_msg: "VLAN {{ item }} exists on {{ inventory_hostname }}"
+        fail_msg: "VLAN {{ item }} is missing from {{ inventory_hostname }}"
+      loop: "{{ required_vlan_ids }}"
+
+    - name: Verify required VLANs are allowed on the trunk
+      cisco.ios.ios_command:
+        commands:
+          - show interfaces trunk
+        wait_for:
+          - result[0] contains "10,20,30,40,99"

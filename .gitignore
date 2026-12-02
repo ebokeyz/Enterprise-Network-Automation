@@ -1,0 +1,18 @@
+# Ansible credentials and secrets
+inventory/group_vars/cisco_ios/vault.yml
+inventory/group_vars/cisco_ios/vault.yml.old
+.vault_pass
+*.key
+*.pem
+
+# Device configurations and generated output
+backups/*
+!backups/.gitkeep
+outputs/*
+!outputs/.gitkeep
+
+# Temporary files
+*.retry
+*.old
+__pycache__/
+*.pyc

@@ -1,0 +1,31 @@
+---
+- name: Collect operational information from Cisco IOS devices
+  hosts: cisco_ios
+  gather_facts: false
+
+  tasks:
+    - name: Run operational show commands
+      cisco.ios.ios_command:
+        commands:
+          - show clock
+          - show version
+          - show ip interface brief
+      register: show_output
+
+    - name: Save results on the Ansible server
+      ansible.builtin.copy:
+        content: |
+          Device: {{ inventory_hostname }}
+          Management IP: {{ ansible_host }}
+
+          ===== SHOW CLOCK =====
+          {{ show_output.stdout[0] }}
+
+          ===== SHOW VERSION =====
+          {{ show_output.stdout[1] }}
+
+          ===== SHOW IP INTERFACE BRIEF =====
+          {{ show_output.stdout[2] }}
+        dest: "{{ playbook_dir }}/../outputs/{{ inventory_hostname }}_show_commands.txt"
+        mode: "0600"
+      delegate_to: localhost

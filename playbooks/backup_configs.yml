@@ -1,0 +1,16 @@
+---
+- name: Back up Cisco IOS running configurations
+  hosts: cisco_ios
+  gather_facts: false
+
+  tasks:
+    - name: Back up running configuration
+      cisco.ios.ios_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ playbook_dir }}/../backups"
+      register: backup_result
+
+    - name: Display backup location
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} backup saved to {{ backup_result.backup_path }}"

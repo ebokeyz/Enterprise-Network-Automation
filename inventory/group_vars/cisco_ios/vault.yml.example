@@ -1,0 +1,3 @@
+---
+ansible_password: "AnsLab123"
+ansible_become_password: "AnsLab123"

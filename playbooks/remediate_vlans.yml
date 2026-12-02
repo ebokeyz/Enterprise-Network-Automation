@@ -1,0 +1,30 @@
+---
+- name: Remediate standard VLANs on Cisco switches
+  hosts: switches
+  gather_facts: false
+  serial: 1
+
+  tasks:
+    - name: Ensure required VLANs exist and are named correctly
+      cisco.ios.ios_vlans:
+        config:
+          - vlan_id: 10
+            name: Users
+            state: active
+
+          - vlan_id: 20
+            name: Voice
+            state: active
+
+          - vlan_id: 30
+            name: Server
+            state: active
+
+          - vlan_id: 40
+            name: AUTOMATION-TEST
+            state: active
+
+          - vlan_id: 99
+            name: Management
+            state: active
+        state: merged
