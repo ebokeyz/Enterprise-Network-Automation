@@ -17,6 +17,8 @@ This project demonstrates how Ansible can manage, back up, validate, and remedia
 
 ## Lab Topology
 
+![GNS3 enterprise network topology](docs/gns3-topology.png)
+
 ```mermaid
 flowchart LR
     EDGE["HQ-EDGE1<br/>10.0.0.1"] --- CORE["HQ-CORE1<br/>10.10.99.1"]
